@@ -47,7 +47,7 @@ async def get_book(
     return await book_service.get_book_by_id(db, book_id=book_id)
 
 
-async def write_notification():
+async def write_notification() -> None:
     await asyncio.sleep(2)
     logger.info("Email sent successfully.")
 

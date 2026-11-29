@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     TEST_DATABASE_URL: str
     DATABASE_URL: str
+    SQLALCHEMY_ECHO: bool = False
     
     model_config = SettingsConfigDict(env_file=".env")
 
