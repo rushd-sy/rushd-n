@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import SQLAlchemyError
 from datetime import date
 
 from database.models.loans import Loan
@@ -107,7 +108,7 @@ class LoanServices:
 
         try:
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 
@@ -143,7 +144,7 @@ class LoanServices:
 
         try:
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 
@@ -173,7 +174,7 @@ class LoanServices:
         try:
             await db.delete(loan)
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 

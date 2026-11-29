@@ -1,6 +1,6 @@
-
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import SQLAlchemyError
 
 from database.models.authors import Author
 from database.models.books import Book
@@ -86,7 +86,7 @@ class AuthorServices:
 
         try:
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 
@@ -111,7 +111,7 @@ class AuthorServices:
 
         try:
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 
@@ -144,7 +144,7 @@ class AuthorServices:
         try:
             await db.delete(author)
             await db.commit()
-        except Exception:
+        except SQLAlchemyError:
             await db.rollback()
             raise
 

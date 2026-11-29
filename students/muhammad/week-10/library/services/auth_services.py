@@ -1,8 +1,6 @@
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
-
 
 from models.token import TokenResponse
 from models.users import UserCreate, UserLogin
