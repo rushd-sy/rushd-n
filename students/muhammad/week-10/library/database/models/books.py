@@ -21,7 +21,8 @@ class Book(Base):
 
     author_id: Mapped[int] = mapped_column(
         ForeignKey("authors.author_id"),
-        nullable=False
+        nullable=False, 
+        index=True
     )
     
     title: Mapped[str] = mapped_column(

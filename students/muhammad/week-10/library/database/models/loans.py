@@ -22,12 +22,14 @@ class Loan(Base):
 
     book_id: Mapped[int] = mapped_column(
         ForeignKey("books.book_id"),
-        nullable=False
+        nullable=False,
+        index=True
     )
 
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.user_id"),
-        nullable=False
+        nullable=False,
+        index=True
     )
 
     loan_date: Mapped[date] = mapped_column(
