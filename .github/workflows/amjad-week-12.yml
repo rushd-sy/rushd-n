@@ -1,0 +1,58 @@
+name: Amjad Week 12 CI
+
+on:
+  push:
+    paths:
+      - 'students/amjad/week-12/**'
+      - '.github/workflows/amjad-week-12.yml'
+  pull_request:
+    paths:
+      - 'students/amjad/week-12/**'
+      - '.github/workflows/amjad-week-12.yml'
+
+defaults:
+  run:
+    working-directory: students/amjad/week-12
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: library_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d library_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SECRET_KEY: ci-test-secret-key-32-bytes-long!
+      DATABASE_URL: postgresql+asyncpg://postgres:password@localhost:5432/library_test
+      TEST_DATABASE_URL: postgresql+asyncpg://postgres:password@localhost:5432/library_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run ruff lint
+        run: ruff check .
+
+      - name: Run mypy
+        run: MYPYPATH=src mypy --explicit-package-bases src
+
+      - name: Run pytest
+        run: pytest --cov=src --cov-report=term-missing --cov-fail-under=80
