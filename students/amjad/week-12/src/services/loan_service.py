@@ -3,7 +3,7 @@ from typing import Annotated
 
 from datetime import datetime
 
-from sqlalchemy import func, select, func
+from sqlalchemy import func, select
 from schemas.loan import LoanCreate, LoanOut
 from schemas.common import Page
 from db.models.loan import Loan as DBLoan

@@ -1,4 +1,4 @@
-from fastapi import Depends, APIRouter, Path
+from fastapi import Depends, APIRouter
 from typing import Annotated
 
 from fastapi.security import OAuth2PasswordRequestForm

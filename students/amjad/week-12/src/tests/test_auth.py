@@ -1,4 +1,5 @@
 import datetime
+from typing import Self
 import pytest
 from fastapi.testclient import TestClient
 
@@ -135,8 +136,13 @@ def test_valid_token_deleted_user(client: TestClient) -> None:
 def test_expired_token(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     class FakeDatetime(datetime.datetime):
         @classmethod
-        def now(cls, tz: datetime.tzinfo | None = None) -> datetime.datetime:
-            return datetime.datetime.now(tz) - datetime.timedelta(minutes=31)
+        def now(cls, tz: datetime.tzinfo | None = None) -> Self:
+            return cls.fromtimestamp(
+                (
+                    datetime.datetime.now(tz) - datetime.timedelta(minutes=31)
+                ).timestamp(),
+                tz=tz,
+            )
 
     monkeypatch.setattr("services.auth_service.datetime", FakeDatetime)
     client.post(
